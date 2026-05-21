@@ -2,7 +2,7 @@
 
 A professional courier service management system built with **TypeScript**, **Express**, **React**, **Prisma**, **PostgreSQL**, **JWT authentication**, and **Redux Toolkit**.
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
@@ -14,7 +14,7 @@ A professional courier service management system built with **TypeScript**, **Ex
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 bcoinc/
@@ -44,7 +44,7 @@ bcoinc/
 
 ---
 
-## ⚙️ Prerequisites
+## Prerequisites
 
 Before starting, ensure you have installed:
 
@@ -62,7 +62,7 @@ git --version       # Any recent version
 
 ---
 
-## 🚀 Backend Setup with Docker
+## Backend Setup with Docker
 
 ### Quick Start (Recommended)
 
@@ -253,7 +253,7 @@ Frontend will be available at: `http://localhost:3000`
 
 ---
 
-## 🛠️ Docker Commands Reference
+## Docker Commands Reference
 
 ### Start Services
 ```bash
@@ -283,7 +283,7 @@ docker-compose logs -f db
 docker-compose restart
 ```
 
-### Reset Database (⚠️ WARNING: Deletes all data)
+### Reset Database (WARNING: Deletes all data)
 ```bash
 docker-compose down -v
 docker-compose up -d
@@ -297,7 +297,7 @@ Opens database UI at `http://localhost:5555`
 
 ---
 
-## 🔍 API Endpoints
+## API Endpoints
 
 ### Authentication
 - `POST /api/auth/register` - Register new user
@@ -317,60 +317,7 @@ Opens database UI at `http://localhost:5555`
 
 ---
 
-## 🐛 Troubleshooting
 
-### Backend won't start
-```bash
-# Check if port 4000 is available
-lsof -i :4000
-
-# Check logs for errors
-docker-compose logs app
-
-# Restart fresh
-docker-compose down
-docker-compose up -d
-```
-
-### Cannot connect to database
-```bash
-# Ensure Docker Desktop is running
-docker ps
-
-# Check database is running
-docker-compose ps
-
-# View database logs
-docker-compose logs db
-```
-
-### Permission denied error
-```bash
-# Windows: Run Docker Desktop as Administrator
-# Linux: Add user to docker group
-sudo usermod -aG docker $USER
-```
-
-### Port already in use
-```bash
-# Kill process using port 4000
-lsof -i :4000 | grep LISTEN | awk '{print $2}' | xargs kill -9
-
-# Or change port in docker-compose.yml
-# Change "4000:4000" to "4001:4000"
-```
-
-### Migrations failing
-```bash
-# Reset database
-docker-compose down -v
-docker-compose up -d
-
-# Or manually run migrations
-npx prisma migrate deploy
-```
-
----
 
 ## Environment Variables
 
@@ -433,7 +380,7 @@ npm run dev
 ---
 
 
-## 👨‍💻 Technology Stack
+## Technology Stack
 
 | Component | Technology | Version |
 |-----------|-----------|---------|
