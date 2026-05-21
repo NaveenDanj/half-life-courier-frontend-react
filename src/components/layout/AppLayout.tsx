@@ -47,6 +47,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <NavLink className={navClass} to="/dashboard">
                   Dashboard
                 </NavLink>
+                {session.user.isAdmin && (
+                  <NavLink className={navClass} to="/admin/users">
+                    Admin
+                  </NavLink>
+                )}
                 <button
                   type="button"
                   onClick={handleLogout}

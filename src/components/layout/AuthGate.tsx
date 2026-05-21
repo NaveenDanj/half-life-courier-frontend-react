@@ -27,6 +27,16 @@ export function PublicOnly({ children }: { children: ReactNode }) {
   return children
 }
 
+export function RequireAdmin({ children }: { children: ReactNode }) {
+  const session = useAppSelector((state) => state.auth.session)
+
+  if (!session?.user.isAdmin) {
+    return <Navigate to="/dashboard" replace />
+  }
+
+  return children
+}
+
 function AuthLoading() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">

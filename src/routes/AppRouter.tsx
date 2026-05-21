@@ -1,11 +1,12 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from '../components/layout/AppLayout'
-import { PublicOnly, RequireAuth } from '../components/layout/AuthGate'
+import { PublicOnly, RequireAuth, RequireAdmin } from '../components/layout/AuthGate'
 import { HomePage } from '../pages/HomePage'
 import { LoginPage } from '../pages/LoginPage'
 import { RegisterPage } from '../pages/RegisterPage'
 import { DashboardPage } from '../pages/DashboardPage'
 import { TrackShipmentPage } from '../pages/TrackShipmentPage'
+import { AdminUsersPage } from '../pages/AdminUsersPage'
 
 export function AppRouter() {
   return (
@@ -52,6 +53,18 @@ export function AppRouter() {
           <AppLayout>
             <RequireAuth>
               <DashboardPage />
+            </RequireAuth>
+          </AppLayout>
+        }
+      />
+      <Route
+        path="/admin/users"
+        element={
+          <AppLayout>
+            <RequireAuth>
+              <RequireAdmin>
+                <AdminUsersPage />
+              </RequireAdmin>
             </RequireAuth>
           </AppLayout>
         }
